@@ -6,6 +6,14 @@ import { generateRefNumber, CIVIL_STATUSES } from '../../utils/helpers';
 import { useToast } from '../../components/ui/Toast';
 import { Upload } from 'lucide-react';
 
+const F = ({ label, required, error, children, span }) => (
+    <div className="form-group" style={span ? { gridColumn: `span ${span}` } : {}}>
+      <label className="form-label">{label}{required && <span className="required">*</span>}</label>
+      {children}
+      {error && <span className="form-error">{error}</span>}
+    </div>
+);
+
 const initForm = {
   first_name: '', last_name: '', middle_name: '', birthday: '', age: '',
   gender: '', civil_status: '', contact_number: '', birthplace: '',
@@ -155,13 +163,6 @@ export default function DocumentRequest() {
     return acc;
   }, {});
 
-  const F = ({ label, required, error, children, span }) => (
-    <div className="form-group" style={span ? { gridColumn: `span ${span}` } : {}}>
-      <label className="form-label">{label}{required && <span className="required">*</span>}</label>
-      {children}
-      {error && <span className="form-error">{error}</span>}
-    </div>
-  );
 
   return (
     <ResidentLayout>

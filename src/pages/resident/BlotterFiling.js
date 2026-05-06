@@ -6,6 +6,14 @@ import { generateRefNumber, COMPLAINT_TYPES, CIVIL_STATUSES } from '../../utils/
 import { useToast } from '../../components/ui/Toast';
 import { Upload } from 'lucide-react';
 
+const F = ({ label, required, error, children }) => (
+    <div className="form-group">
+      <label className="form-label">{label}{required && <span className="required">*</span>}</label>
+      {children}
+      {error && <span className="form-error">{error}</span>}
+    </div>
+);
+
 const initForm = {
   full_name: '', age: '', civil_status: '', address: '', occupation: '',
   petsa: '', oras: '', complaint_against: '', complaint_type: '',
@@ -101,14 +109,6 @@ export default function BlotterFiling() {
       setLoading(false);
     }
   };
-
-  const F = ({ label, required, error, children }) => (
-    <div className="form-group">
-      <label className="form-label">{label}{required && <span className="required">*</span>}</label>
-      {children}
-      {error && <span className="form-error">{error}</span>}
-    </div>
-  );
 
   return (
     <ResidentLayout>
