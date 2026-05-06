@@ -23,7 +23,7 @@ function getNextSchedule(details, status) {
 
 function ScheduleBlock({ slot, data, onChange, locked, disabled }) {
   const [expanded, setExpanded] = useState(!locked);
-  const prefix = `schedule_${['', 'date', 'time', 'details', 'outcome'].slice(1).map(k => `${k}_${slot}`)}`;
+
   const dateKey = `schedule_date_${slot}`;
   const timeKey = `schedule_time_${slot}`;
   const detailsKey = `schedule_details_${slot}`;

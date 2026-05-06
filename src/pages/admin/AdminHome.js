@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import AdminLayout from '../../components/admin/AdminLayout';
 import supabase from '../../lib/supabase';
 import StatusBadge from '../../components/ui/StatusBadge';
-import { formatDate } from '../../utils/helpers';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 function Calendar({ blotterRecords }) {
